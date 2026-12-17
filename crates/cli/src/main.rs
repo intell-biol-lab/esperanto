@@ -5,6 +5,7 @@
 //! semantics live here.
 
 mod batch;
+mod coedit;
 mod confirm;
 mod delete;
 mod evidence;
@@ -61,6 +62,8 @@ enum Cmd {
     Batch(batch::BatchArgs),
     /// Union candidate sites and recount molecular evidence independently per sample.
     Joint(joint::JointArgs),
+    /// Count paired editing observations carried by the same read end.
+    Coedit(coedit::CoeditArgs),
     /// Regenerate the standalone HTML report for a finished run directory.
     Report(report::ReportArgs),
     /// Continue an interrupted run from the first broken stage.
@@ -85,6 +88,7 @@ fn main() -> anyhow::Result<()> {
         Cmd::Run(a) => run::run(a),
         Cmd::Batch(a) => batch::run(a),
         Cmd::Joint(a) => joint::run(a),
+        Cmd::Coedit(a) => coedit::run(a),
         Cmd::Report(a) => report::run(a),
         Cmd::Resume(a) => resume::run(a),
         Cmd::Setup(a) => setup::run(a),
