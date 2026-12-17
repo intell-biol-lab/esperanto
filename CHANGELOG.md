@@ -1,5 +1,9 @@
 # Changelog
 
+- Add optional `coedit` for indexed BAMs. Report per-library template counts,
+  same-end two-site tables and descriptive contrasts with explicit coverage
+  states. Mapping, model parameters and scoring defaults remain unchanged.
+
 - Reduce native27 template merging to one hash lookup per observation and borrow
   normalized query names when constructing RG/template keys. Preserve molecular
   identity, conflict resolution, BAM traversal and center reduction order.

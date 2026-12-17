@@ -56,6 +56,10 @@ Sample-sheet execution and independent joint candidate recount are documented in
 [the batch and joint guide](docs/specs/crates/batch-joint.md). Batch workers keep
 each sample independent; joint recount writes evidence without changing BAMs.
 
+Use [`esperanto coedit`](docs/specs/crates/coedit.md) to quantify a shared panel
+in each library and count substitutions observed together on one read end.
+It accepts indexed BAMs and an explicit pair list or one-base BED.
+
 Prepare GRCh38 reference files and indexes once:
 
 ```sh
